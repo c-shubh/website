@@ -17,8 +17,8 @@ import haveASmile from '@/assets/images/have-a-smile.gif';
 import iLikeComputer from '@/assets/images/i_like_computer.png';
 import implementRssNow from '@/assets/images/implement_rss_now.png';
 import iso8601 from '@/assets/images/iso8601.png';
-import linuxMint from '@/assets/images/linux-mint.gif';
 import neovim from '@/assets/images/neovim.gif';
+import nixosNow from '@/assets/images/nixos-now.png';
 import poke from '@/assets/images/poke.gif';
 import rightToRepair01 from '@/assets/images/right_to_repair_01.jpg';
 import rss from '@/assets/images/rss.gif';
@@ -92,10 +92,11 @@ const badges: Badge[] = [
 	},
 	{
 		type: 'image',
-		src: linuxMint,
-		alt: 'Linux Mint',
-		foundAt: 'https://www.gnome-look.org/p/1106732',
-		href: 'https://linuxmint.com/',
+		src: nixosNow,
+		alt: 'NixOS',
+		foundAt:
+			'https://codeberg.org/indium114/pages/src/commit/f62ee9673ce55adb571578feae2ee6418333e8f3/nixos-now.png',
+		href: 'https://nixos.org/',
 	},
 	{
 		type: 'image',
@@ -240,31 +241,29 @@ const badges: Badge[] = [
 ---
 
 <div class="flex flex-row flex-wrap justify-center gap-2 w-fit mx-auto">
-	{
-		badges.map((badge) => {
-			if (badge.type === 'image') {
-				const badgeImage =
-					typeof badge.src === 'string' ? (
-						<Image
-							src={badge.src}
-							alt={badge.alt}
-							id={badge.id}
-							width={88}
-							height={31}
-							loading={'lazy'}
-						/>
-					) : (
-						<Image src={badge.src} alt={badge.alt} id={badge.id} loading={'lazy'} />
-					);
+	{badges.map((badge) => {
+		if (badge.type === 'image') {
+			const badgeImage =
+				typeof badge.src === 'string' ? (
+					<Image
+						src={badge.src}
+						alt={badge.alt}
+						id={badge.id}
+						width={88}
+						height={31}
+						loading={'lazy'}
+					/>
+				) : (
+					<Image src={badge.src} alt={badge.alt} id={badge.id} loading={'lazy'} />
+				);
 
-				return badge.href ? <Link href={badge.href}>{badgeImage}</Link> : badgeImage;
-			}
-			if (badge.type === 'component') {
-				const Component = badge.component;
-				return <Component />;
-			}
-		})
-	}
+			return badge.href ? <Link href={badge.href}>{badgeImage}</Link> : badgeImage;
+		}
+		if (badge.type === 'component') {
+			const Component = badge.component;
+			return <Component />;
+		}
+	})}
 </div>
 
 <script>
