@@ -1,0 +1,61 @@
+---
+const PHRASE = '॥ सीताराम ॥';
+const REPEAT_COUNT = 12;
+const items = Array.from({ length: REPEAT_COUNT }, () => PHRASE);
+---
+
+<div
+	class="sitaram-marquee w-full overflow-hidden py-2.5 select-none"
+	aria-label={PHRASE}
+>
+	<div class="sitaram-marquee-track flex w-max">
+		<div class="flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+			{
+				items.map((text) => (
+					<span class="whitespace-nowrap text-sm font-medium tracking-wide" lang="hi">
+						{text}
+					</span>
+				))
+			}
+		</div>
+		<div class="flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+			{
+				items.map((text) => (
+					<span class="whitespace-nowrap text-sm font-medium tracking-wide" lang="hi">
+						{text}
+					</span>
+				))
+			}
+		</div>
+	</div>
+</div>
+
+<style>
+	.sitaram-marquee {
+		--sitaram-color: #c2410c;
+		color: var(--sitaram-color);
+	}
+
+	:global(html[data-theme='dark']) .sitaram-marquee {
+		--sitaram-color: #ff9f43;
+	}
+
+	@keyframes sitaram-marquee {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.sitaram-marquee-track {
+		animation: sitaram-marquee 40s linear infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sitaram-marquee-track {
+			animation: none;
+		}
+	}
+</style>
