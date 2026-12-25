@@ -1,3 +1,5 @@
+import { ArrowLeft } from '@/components/icons/ArrowLeft';
+import { ArrowRight } from '@/components/icons/ArrowRight';
 import React from 'react';
 
 interface Day {
@@ -99,19 +101,98 @@ function isToday(day: Day | null): boolean {
 }
 
 const weekdayHeaders = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MIN_YEAR = 100;
+const MAX_YEAR = 9999;
 
 export function Calendar() {
-	const year = new Date().getFullYear();
+	const currentYear = new Date().getFullYear();
+	const [year, setYear] = React.useState(currentYear);
+	const [draft, setDraft] = React.useState(String(currentYear));
 	const calendar = getCalendarYear(year);
 
+	function goToYear(nextYear: number) {
+		const clamped = Math.min(MAX_YEAR, Math.max(MIN_YEAR, nextYear));
+		setYear(clamped);
+		setDraft(String(clamped));
+	}
+
+	function handleDraftChange(e: React.ChangeEvent<HTMLInputElement>) {
+		const value = e.target.value;
+		if (!/^\d{0,4}$/.test(value)) return;
+		setDraft(value);
+
+		const parsed = Number.parseInt(value, 10);
+		if (parsed >= MIN_YEAR && parsed <= MAX_YEAR) {
+			setYear(parsed);
+		}
+	}
+
+	function commitDraft() {
+		const parsed = Number.parseInt(draft, 10);
+		if (parsed >= MIN_YEAR && parsed <= MAX_YEAR) {
+			goToYear(parsed);
+		} else {
+			setDraft(String(year));
+		}
+	}
+
 	return (
-		<div className="space-y-4">
-			<h2 className="mt-4 text-center">{year}</h2>
-			<div className="grid grid-cols-3 gap-2">
+		<div className="space-y-8">
+			<div className="mt-4 flex flex-col items-center gap-1">
+				<div className="flex items-center justify-center gap-3">
+					<button
+						type="button"
+						onClick={() => goToYear(year - 1)}
+						disabled={year <= MIN_YEAR}
+						aria-label="Previous year"
+						className="btn btn-ghost btn-sm btn-circle"
+					>
+						<ArrowLeft />
+					</button>
+					<input
+						type="text"
+						inputMode="numeric"
+						aria-label="Year"
+						value={draft}
+						onChange={handleDraftChange}
+						onFocus={(e) => e.currentTarget.select()}
+						onBlur={commitDraft}
+						onKeyDown={(e) => {
+							if (e.key === 'Enter') {
+								commitDraft();
+								e.currentTarget.blur();
+							} else if (e.key === 'Escape') {
+								setDraft(String(year));
+								e.currentTarget.blur();
+							}
+						}}
+						className="w-24 bg-transparent text-center text-2xl font-bold outline-none border-b border-transparent focus:border-base-content/30 transition-colors"
+					/>
+					<button
+						type="button"
+						onClick={() => goToYear(year + 1)}
+						disabled={year >= MAX_YEAR}
+						aria-label="Next year"
+						className="btn btn-ghost btn-sm btn-circle"
+					>
+						<ArrowRight />
+					</button>
+				</div>
+				{year !== currentYear ? (
+					<button
+						type="button"
+						onClick={() => goToYear(currentYear)}
+						className="link link-hover text-xs text-base-content/60"
+					>
+						Back to {currentYear}
+					</button>
+				) : null}
+			</div>
+			<div className="grid grid-cols-3 gap-x-2 gap-y-3 sm:gap-x-5 sm:gap-y-6 md:gap-x-8 md:gap-y-8">
 				{calendar.map((month) => (
 					<div key={month.name} className="space-y-2 sm:space-y-4">
 						<div className="font-bold text-center text-xs sm:text-base">{month.name}</div>
-						<div className="grid grid-cols-8 gap-1 text-[0.450rem] min-[480px]:text-[0.7rem] sm:text-sm">
+						<div className="grid grid-cols-8 gap-0.5 text-[0.450rem] min-[480px]:text-[0.7rem] sm:text-sm">
 							<span className="flex items-center justify-center aspect-square text-gray-400">
 								#
 							</span>
